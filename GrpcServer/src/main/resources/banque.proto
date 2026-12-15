@@ -1,0 +1,22 @@
+syntax = "proto3";
+option java_package = "org.example.stub";
+
+service banqueService {
+  rpc convert(ConvertRequest) returns (ConvertResponse);
+  rpc getcurrencyStream(ConvertRequest) returns (stream ConvertResponse);
+  rpc performcurrency(stream ConvertRequest) returns (ConvertResponse);
+  rpc fullcurrencyStream(stream ConvertRequest) returns (stream ConvertResponse);
+}
+
+message ConvertRequest {
+  string currencyfrom = 1;
+  string currencyto = 2;
+  double montant = 3;
+}
+
+message ConvertResponse {
+  string currencyfrom = 1;
+  string currencyto = 2;
+  double montant = 3;
+  double result = 4;
+}
